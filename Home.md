@@ -26,7 +26,7 @@ You should close the BASH window after updating it.
 * Install base-devel package  
 pacman -S base-devel
 
-## Build Emacs
+## Build
 * Checkout win64-msvc or win64-ime.
 * Open mingw64_shell.bat from **VS2015 x64 Tools Command Prompt**. 
 * Run autogen  
@@ -35,3 +35,11 @@ pacman -S base-devel
  git --git-dir= apply -p1 build-aux__compile.patch
 * Run configure  
   CC="$(cygpath -m $PWD)/build-aux/compile cl" AR="$(cygpath -m $PWD)/build-aux/compile ar" WINDRES="$(cygpath -m $PWD)/build-aux/compile rc -nologo" LDFLAGS="-Wl,-debug" CFLAGS="-nologo -MD -WX" CPPFLAGS="-DWINVER=0x0502 -D_WIN32_WINNT=0x0502 -Drestrict= " WARN_CFLAGS="-we4013 -we4311 -we4312 -we4313 -we4133 -we4242 -we4293 -wd4034" WERROR_CFLAGS="-WX" LIBS_SYSTEM="-ladvapi32 -luser32 -lshell32" ./configure --prefix="$(cygpath -m "$PROGRAMFILES")/GNU/Emacs$(sed -e '/AC_INIT/!d' -e 's/.*GNU Emacs[, ]*\([0-9]*\)\..*/\1/' configure.ac)" --host=x86_64-w64-mingw64 --target=x86_64-w64-mingw64 --build=x86_64-w64-mingw64 --with-jpeg --with-xpm --with-png --with-tiff --with-rsvg --with-xml2 --with-gnutls --without-imagemagick --with-zlib=zdll
+* Make  
+  make all
+## Install
+* install to temporary directory
+  make install prefix="$(cygpath -m $PWD)/root"
+* copy to Program Files  
+  open command prompt with an administrator's privilege.  
+  robocopy root "c:\Program Files\GNU\Emacs25"  /s /copy:dat
