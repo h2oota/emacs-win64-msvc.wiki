@@ -8,7 +8,10 @@
 * Requirements  
 msys2 and VisualStudio2015
 
-* Set up the MSYS2 base system
+### Setup MSYS2 build environment  
+In this section, you need the administrator's privilege.  
+
+* Install the MSYS2 base system
 You can download the x86_64 version of MSYS2 (i.e. msys2-x86_64-<date>.exe)
 from
  https://sourceforge.net/projects/msys2/files/Base/x86_64  
@@ -28,7 +31,7 @@ pacman -S base-devel
 * Open mingw64_shell.bat from **VS2015 x64 Tools Command Prompt**. 
 * Run autogen  
  ./autogen.sh
-* Patch compile script  
+* Apply patch to the compile script  
  git --git-dir= apply -p1 build-aux__compile.patch
 * Run configure  
   CC="$(cygpath -m $PWD)/build-aux/compile cl" AR="$(cygpath -m $PWD)/build-aux/compile ar" WINDRES="$(cygpath -m $PWD)/build-aux/compile rc -nologo" LDFLAGS="-Wl,-debug" CFLAGS="-nologo -MD -WX" CPPFLAGS="-DWINVER=0x0502 -D_WIN32_WINNT=0x0502 -Drestrict= " WARN_CFLAGS="-we4013 -we4311 -we4312 -we4313 -we4133 -we4242 -we4293 -wd4034" WERROR_CFLAGS="-WX" LIBS_SYSTEM="-ladvapi32 -luser32 -lshell32" ./configure --prefix="c:/Program Files/GNU/Emacs24" --host=x86_64-w64-mingw32 --target=x86_64-w64-mingw32 --build=x86_64-w64-mingw32 --with-zlib=zdll
