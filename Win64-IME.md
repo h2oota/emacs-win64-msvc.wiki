@@ -14,7 +14,7 @@ utf8.dにできる辞書はetc/utf8.dとしてコピーしてください。($pr
 
 ## 利用方法
 
-isearch-modeではプラグインをM-sプリフィックスで切り替えます
+Emacs25のisearch-modeではプラグインをM-sプリフィックスで切り替えます
 * M-s w wordモード
 * M-s _ symbolモード
 * M-s ' character-foldモード
@@ -23,7 +23,7 @@ isearch-modeではプラグインをM-sプリフィックスで切り替えま�
 cmigemoをロードするとこれに加え  
 * M-s m migemoモード  
 が有効になります。  
-isearchが開始した時にバッファのコーディングシステムを判定し、日本語の場合migemoモードを選択しています。
+isearchが開始した時にバッファのコーディングシステムを判定し、日本語の場合はデフォルトがmigemoモードになります。
 
 ## Bugs  
 cmigemo-dabbrevはテストしていません
