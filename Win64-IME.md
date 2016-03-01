@@ -21,3 +21,6 @@ cmigemoをロードするとこれに加え
 * M-s m migemoモード  
 が有効になります。  
 isearchが開始した時にバッファのコーディングシステムを判定し、日本語の場合migemoモードを選択しています。
+
+## Bugs  
+cmigemo-dabbrevはテストしていません
