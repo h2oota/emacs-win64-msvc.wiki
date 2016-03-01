@@ -5,7 +5,8 @@ C/MigemoはEmacs25のダイナミックライブラリ機能とisearchのプラ�
 
 ## Install
 
-modules/mod-cmigemoにてmakeし、cmigemo.el.gz, cmigemo.elc, mod-cmigemo.dllをload-pathの通ったディレクトリにおいてください。
+modules/mod-cmigemoにてmakeし、cmigemo.el.gz, cmigemo.elc, mod-cmigemo.dllをload-pathの通ったディレクトリにおいてください。  
+utf8.dにできる辞書はdata-directory/utf8.dとしてコピーしてください。
 
 (require 'cmigemo)でロードします。
 
