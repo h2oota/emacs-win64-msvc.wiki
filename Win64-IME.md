@@ -5,7 +5,9 @@ C/MigemoはEmacs25のダイナミックライブラリ機能とisearchのプラ�
 
 ## Install
 
-modules/mod-cmigemoにてmakeし、cmigemo.el.gz, cmigemo.elc, mod-cmigemo.dllをload-pathの通ったディレクトリにおいてください。  
+* win64-imeブランチをコンパイルしてください
+* Emacs本体はconfigureパラメーターに--with-modulesが必要です
+* modules/mod-cmigemoにてmakeし、cmigemo.el.gz, cmigemo.elc, mod-cmigemo.dllをload-pathの通ったディレクトリにおいてください。  
 utf8.dにできる辞書はetc/utf8.dとしてコピーしてください。($prefix/share/emacs/25.?.?/etc/utf8.d)
 
 (require 'cmigemo)でロードします。
